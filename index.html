@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy birthday Zeek!!!</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #0a0a2a 0%, #1a1a3a 50%, #0c0c20 100%);
+        color: #e0f7ff;
+        overflow-x: hidden;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .container {
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        max-height: 90vh;
+        overflow: hidden;
+    }
+
+    .gallery-container {
+        position: relative;
+        width: 100%;
+        min-height: 400px;
+        overflow: hidden;
+        border-radius: 15px;
+        box-shadow: 0 8px 32px rgba(0, 20, 80, 0.3),
+                    0 0 30px rgba(100, 150, 255, 0.1) inset;
+        background: linear-gradient(145deg, #0c1a3a 0%, #152a57 100%);
+        border: 1px solid rgba(100, 150, 255, 0.2);
+        flex: 1;
+        margin-bottom: 20px;
+    }
+
+    .gallery {
+        display: flex;
+        width: 1200%;
+        height: 100%;
+        transition: transform 0.5s ease;
+    }
+
+    .slide {
+        width: 8.33%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        min-height: 100%;
+        box-sizing: border-box;
+    }
+
+    .image-box {
+        width: 100%;
+        flex: 0 0 auto;
+        min-height: 200px;
+        max-height: 300px;
+        background: linear-gradient(145deg, #1a2b5a 0%, #0d1a3a 100%);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(100, 150, 255, 0.3);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .image-box img,
+    .image-box video {
+        max-width: 90%;
+        max-height: 90%;
+        object-fit: contain;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .message-box {
+        width: 100%;
+        background: linear-gradient(145deg, #1e3a6a 0%, #152a57 100%);
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        font-size: 16px;
+        line-height: 1.4;
+        word-wrap: break-word;
+        flex: 1 1 auto;
+        min-height: 60px;
+        overflow-y: auto;
+        max-height: 300px;
+        border: 1px solid rgba(100, 150, 255, 0.2);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        color: #cce7ff;
+    }
+
+    .heart {
+        position: absolute;
+        pointer-events: none;
+        z-index: 10;
+        transition: transform 0.2s;
+        filter: drop-shadow(0 0 8px rgba(100, 180, 255, 0.7));
+    }
+
+    .heart img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .indicators {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+        gap: 10px;
+    }
+
+    .indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #2a4a8a 0%, #1a3a7a 100%);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(100, 180, 255, 0.3);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .indicator.active {
+        background: linear-gradient(145deg, #4a8aff 0%, #2a6aff 100%);
+        box-shadow: 0 0 15px rgba(100, 180, 255, 0.8),
+                    0 0 5px rgba(100, 180, 255, 0.5) inset;
+        transform: scale(1.2);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #88ccff;
+        text-shadow: 0 0 20px rgba(100, 200, 255, 0.7),
+                     0 0 40px rgba(100, 200, 255, 0.3);
+        font-size: 2.2em;
+        letter-spacing: 1px;
+        background: linear-gradient(45deg, #88ccff, #4a8aff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Add some star effects in the background */
+    .gallery-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 20% 30%, rgba(100, 150, 255, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 70%, rgba(100, 180, 255, 0.1) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 1;
+        border-radius: 15px;
+    }
+
+    /* Custom scrollbar for message box */
+    .message-box::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .message-box::-webkit-scrollbar-track {
+        background: rgba(0, 20, 50, 0.3);
+        border-radius: 3px;
+    }
+
+    .message-box::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #4a8aff, #2a6aff);
+        border-radius: 3px;
+    }
+
+    .message-box::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #5a9aff, #3a7aff);
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            padding: 10px;
+            max-height: 95vh;
+        }
+        
+        .gallery-container {
+            min-height: 300px;
+        }
+        
+        .image-box {
+            min-height: 150px;
+            max-height: 200px;
+        }
+        
+        .message-box {
+            font-size: 14px;
+            padding: 10px;
+            max-height: 200px;
+        }
+        
+        h1 {
+            font-size: 1.8em;
+        }
+    }
+</style>
+</head>
+<body>
+	<audio id="bgMusic" autoplay loop>
+		<source src="music.mp4" type="audio/mp4">
+		Your browser does not support the audio element.
+	</audio>	
+    <div class="container">
+        <h1>Happy Birthday Zeek!!!<3<3<3</h1>
+        
+        <div class="gallery-container" id="galleryContainer">
+            <div class="gallery" id="gallery">
+                
+				
+				<div class="slide">
+                    <div class="image-box">
+                        <img src="img1.jpeg" alt="Image 1">
+                    </div>
+                    <div class="message-box">
+                       HAPPY BIRTHDAY TO MY SAYANG!!! Zeek I thank God for the blessing that is you. Not many people get to call you a friend and I'm so grateful to have such a blessing in my life. 
+                    </div>
+                </div>
+                
+				
+				<div class="slide">
+                    <div class="image-box">
+                        <img src="img2.jpg" alt="Image 2">
+                    </div>
+                    <div class="message-box">
+					We have gone a long way together since first year. You are one of the very few people that got to see what my face looks like behind the mask haha. You were such a cute boy and I love how you looked up to me as your abang. You will always by a little boy in my eyes sayang
+                    </div>
+                </div>
+                
+				
+				<div class="slide">
+                    <div class="image-box">
+                       <img src="img3.png" alt="Image 3">
+                    </div>
+                    <div class="message-box">
+						After 4 year I still get excited when my favourite podcaster is on. Every single call ive recorded. Sadly I could not figure out how to saved the audio from you side just mine. The world will never know how insightful each word is and how much knowledge you have despite your little age. 
+                    </div>
+                </div>
+
+
+				<div class="slide">
+                    <div class="image-box">
+                       <img src="img4.jpeg" alt="Image 3">
+                    </div>
+                    <div class="message-box">
+						I love going to random events with you and just have the best time of my life. Like this was after a dance class with Joyce. Just so much memories of having so much fun.
+                    </div>
+                </div>				
+				
+				
+				<div class="slide">
+                    <div class="image-box">
+                       <img src="img5.jpeg" alt="Image 3">
+                    </div>
+                    <div class="message-box">
+						Friends come and go but luckily you are more than just a friend, you are family now so I do not expect you to go
+                    </div>
+                </div>				
+				
+				<div class="slide">
+                    <div class="image-box">
+                       <img src="img6.jpeg" alt="Image 3">
+                    </div>
+                    <div class="message-box">
+						Don’t forget the original trio!!! We love you just the same and that will never change
+
+                    </div>
+                </div>					
+
+
+				<div class="slide">
+                    <div class="image-box">
+                       <img src="img7.jpeg" alt="Image 3">
+                    </div>
+                    <div class="message-box">
+						You are such a big boy now and Im very proud of what you have become. Im proud of every milestones that you have gone through. Wins after wins. But I also got to see your losses and im grateful that you still go to me for every time you needed someone to be there for you.
+
+                    </div>
+                </div>	
+
+
+				<div class="slide">
+                    <div class="image-box">
+                       <img src="img8.jpeg" alt="Image 3">
+                    </div>
+                    <div class="message-box">
+						Nevermind still a dork hehe
+                    </div>
+                </div>	
+
+				<div class="slide">
+                    <div class="image-box">
+                       <img src="img9.jpeg" alt="Image 3">
+                    </div>
+                    <div class="message-box">
+						Still the cutest dork ever
+                    </div>
+                </div>	
+
+				<div class="slide">
+                    <div class="image-box">
+                       <img src="img10.jpeg" alt="Image 3">
+                    </div>
+                    <div class="message-box">
+						But even though you are still my dorky little brother you still manage to have big boy things
+
+                    </div>
+                </div>	
+
+
+				<div class="slide">
+                    <div class="image-box">
+                       <img src="img11.jpeg" alt="Image 3">
+                    </div>
+                    <div class="message-box">
+						Big boy things that people look up at you for
+                    </div>
+                </div>	
+
+				<div class="slide">
+                    <div class="image-box">
+                       <img src="img12.jpeg" alt="Image 3">
+                    </div>
+                    <div class="message-box">
+						Im glad I got to share those big boy things with you. Here's to more years of dorkiness and more years of big boy wins. Happy birthday zeek!
+                    </div>
+                </div>	
+
+
+
+
+
+				
+            </div>
+        </div>
+        
+        <div class="indicators" id="indicators">
+			<div class="indicator active" data-index="0"></div>
+			<div class="indicator" data-index="1"></div>
+			<div class="indicator" data-index="2"></div>
+			<div class="indicator" data-index="3"></div>
+			<div class="indicator" data-index="4"></div>
+			<div class="indicator" data-index="5"></div>
+			<div class="indicator" data-index="6"></div>
+			<div class="indicator" data-index="7"></div>
+			<div class="indicator" data-index="8"></div>
+			<div class="indicator" data-index="9"></div>
+			<div class="indicator" data-index="10"></div>
+			<div class="indicator" data-index="11"></div>
+		</div>
+    </div>
+
+    <script>
+		
+		
+		// Audio autoplay for music.mp4
+const bgMusic = document.getElementById('bgMusic');
+let audioStarted = false;
+
+// Try to play immediately
+bgMusic.play().catch(error => {
+    console.log("Autoplay blocked - will play on first interaction");
+});
+
+// Function to start audio on user interaction
+function startAudio() {
+    if (!audioStarted && bgMusic.paused) {
+        bgMusic.play()
+            .then(() => {
+                audioStarted = true;
+                console.log("🎵 Birthday music started!");
+            })
+            .catch(error => {
+                console.log("Could not start music:", error);
+            });
+        
+        // Remove listeners after success
+        document.removeEventListener('click', startAudio);
+        document.removeEventListener('touchstart', startAudio);
+        document.removeEventListener('keydown', startAudio);
+    }
+}
+
+// Listen for any user interaction
+document.addEventListener('click', startAudio);
+document.addEventListener('touchstart', startAudio);
+document.addEventListener('keydown', startAudio);
+
+// Also try when page is fully loaded
+window.addEventListener('load', function() {
+    setTimeout(() => {
+        if (!audioStarted) {
+            bgMusic.play().catch(() => {
+                console.log("Still waiting for user interaction...");
+            });
+        }
+    }, 1000);
+});
+
+// Set initial volume (70%)
+bgMusic.volume = 0.7;
+		
+		
+        document.addEventListener('DOMContentLoaded', function() {
+            const gallery = document.getElementById('gallery');
+            const indicators = document.querySelectorAll('.indicator');
+            const galleryContainer = document.getElementById('galleryContainer');
+            let currentIndex = 0;
+            let startX = 0;
+            let endX = 0;
+            let heartCount = 0;
+            const maxHearts = 50; // Maximum hearts on screen at once
+            
+            // Heart creation function
+            function createHeart() {
+                if (document.querySelectorAll('.heart').length >= maxHearts) return;
+                
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heartCount++;
+                
+                // Random size between 15px and 40px
+                const size = 15 + Math.random() * 25;
+                heart.style.width = size + 'px';
+                heart.style.height = size + 'px';
+                
+                // Random opacity for depth
+                const opacity = 0.3 + Math.random() * 0.7;
+                heart.style.opacity = opacity;
+                
+                // Create heart image - using your heart.png file
+                const heartImg = document.createElement('img');
+				heartImg.src = 'heart.png'; // or whatever your heart image file is named
+                heart.appendChild(heartImg);
+                
+                // Random position at the bottom of the image boxes
+                const imageBoxes = document.querySelectorAll('.image-box');
+                const randomBox = imageBoxes[Math.floor(Math.random() * imageBoxes.length)];
+                const boxRect = randomBox.getBoundingClientRect();
+                const containerRect = galleryContainer.getBoundingClientRect();
+                
+                const startLeft = boxRect.left - containerRect.left + Math.random() * boxRect.width;
+                heart.style.left = startLeft + 'px';
+                heart.style.bottom = '0px';
+                
+                // Add to container
+                galleryContainer.appendChild(heart);
+                
+                // Animation properties
+                const duration = 2000 + Math.random() * 5000; // 2-7 seconds
+                const horizontalMovement = (Math.random() - 0.5) * 150; // More dramatic left/right movement
+                const rotation = (Math.random() - 0.5) * 720; // Random rotation
+                
+                // Create animation
+                const animation = heart.animate([
+                    { 
+                        transform: `translate(0, 0) rotate(0deg)`,
+                        opacity: opacity
+                    },
+                    { 
+                        transform: `translate(${horizontalMovement}px, -${containerRect.height + 100}px) rotate(${rotation}deg)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: duration,
+                    easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+                });
+                
+                // Remove heart after animation
+                animation.onfinish = () => {
+                    if (heart.parentNode) {
+                        heart.parentNode.removeChild(heart);
+                    }
+                };
+            }
+            
+            // Create hearts at different intervals for more natural effect
+            function startHeartStorms() {
+                // Rapid burst of hearts
+                setInterval(() => {
+                    for (let i = 0; i < 3; i++) {
+                        setTimeout(createHeart, i * 100);
+                    }
+                }, 300);
+                
+                // Continuous stream
+                setInterval(createHeart, 200);
+                
+                // Occasional clusters
+                setInterval(() => {
+                    for (let i = 0; i < 5; i++) {
+                        setTimeout(createHeart, i * 50);
+                    }
+                }, 1500);
+            }
+            
+            // Start the heart storms
+            startHeartStorms();
+            
+            // Touch events for mobile
+            galleryContainer.addEventListener('touchstart', function(e) {
+                startX = e.touches[0].clientX;
+            });
+            
+            galleryContainer.addEventListener('touchmove', function(e) {
+                endX = e.touches[0].clientX;
+            });
+            
+            galleryContainer.addEventListener('touchend', function() {
+                handleSwipe();
+            });
+            
+            // Mouse events for desktop
+            galleryContainer.addEventListener('mousedown', function(e) {
+                startX = e.clientX;
+                galleryContainer.addEventListener('mousemove', mouseMoveHandler);
+                galleryContainer.addEventListener('mouseup', mouseUpHandler);
+            });
+            
+            function mouseMoveHandler(e) {
+                endX = e.clientX;
+            }
+            
+            function mouseUpHandler() {
+                handleSwipe();
+                galleryContainer.removeEventListener('mousemove', mouseMoveHandler);
+                galleryContainer.removeEventListener('mouseup', mouseUpHandler);
+            }
+            
+            function handleSwipe() {
+                const diff = startX - endX;
+                
+                // Minimum swipe distance
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0 && currentIndex < 11) { // Changed from 2 to 11 (0-11 = 12 slides)
+					// Swipe left - next
+					currentIndex++;
+				} else if (diff < 0 && currentIndex > 0) {
+					// Swipe right - previous
+					currentIndex--;
+				}
+                    
+                    updateGallery();
+                }
+            }
+            
+            // Indicator click events
+            indicators.forEach(indicator => {
+                indicator.addEventListener('click', function() {
+                    currentIndex = parseInt(this.getAttribute('data-index'));
+                    updateGallery();
+                });
+            });
+            
+			function updateGallery() {
+				// Changed from 33.33 to 8.33 to match the slide width
+				gallery.style.transform = `translateX(-${currentIndex * 8.33}%)`;
+				
+				// Update indicators
+				indicators.forEach((indicator, index) => {
+					if (index === currentIndex) {
+						indicator.classList.add('active');
+					} else {
+						indicator.classList.remove('active');
+					}
+				});
+			}
+        });
+    </script>
+</body>
+</html>
